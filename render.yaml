@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: hackmate-backend
+    env: node
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: PORT
+        value: "5000"
+      - key: MONGO_URI
+        fromSecret: MONGO_URI
+      - key: JWT_SECRET
+        fromSecret: JWT_SECRET
+services:
+  - type: web
+    name: hackmate-backend
+    env: node
+    plan: free
+    branch: main
+    region: oregon
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: PORT
+        value: "5000"
+      - key: MONGO_URI
+        fromSecret: MONGO_URI
+      - key: JWT_SECRET
+        fromSecret: JWT_SECRET
+
+  - type: static
+    name: hackmate-frontend
+    env: static
+    plan: free
+    branch: main
+    region: oregon
+    buildCommand: cd frontend && npm install && npm run build
+    publishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        # Set this to your backend service URL once deployed (example below)
+        value: "https://hackmate-backend.onrender.com/api"
